@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sertifikat Kelulusan Siswa SMA</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px;
+    background: #f4f4f9;
+  }
+  .container {
+    max-width: 600px;
+    margin: auto;
+  }
+  label, input, button {
+    display: block;
+    width: 100%;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+  }
+  input {
+    padding: 10px;
+  }
+  button {
+    padding: 10px;
+    background-color: #0a74da;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #084c9e;
+  }
+  .certificate {
+    display: none;
+    border: 5px solid #0a74da;
+    padding: 30px;
+    margin-top: 30px;
+    background-color: white;
+    text-align: center;
+  }
+  .certificate h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+  }
+  .certificate p {
+    font-size: 1.2em;
+    margin: 5px 0;
+  }
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+    .certificate, .certificate * {
+      visibility: visible;
+    }
+    .certificate {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      border: none;
+      padding: 0;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h2>Form Cek Kelulusan Siswa SMA</h2>
+    <label for="nim">Masukkan NIM Siswa:</label>
+    <input type="text" id="nim" placeholder="Contoh: 0082675904" />
+    <button onclick="cekKelulusan()">Cek Kelulusan</button>
+
+    <div id="certificate" class="certificate">
+      <h1>Sertifikat Kelulusan</h1>
+      <p>Nama : <span id="nama"></span></p>
+      <p>NIM : <span id="displayNIM"></span></p>
+      <p>Status : <span id="status"></span></p>
+      <p>Tahun Kelulusan : <span id="tahun"></span></p>
+      <button onclick="window.print()">Cetak Sertifikat</button>
+    </div>
+  </div>
+
+<script>
+  // Data siswa yang diberikan, asumsikan semua "Lulus" dan tahun 2025
+  const dataSiswa = {
+    "0082675904": "AFRILIA FADILLAH PUSPITASARI",
+    "0086340785": "AHMAD ZAKI LUBIS",
+    "0075406046": "ANDITA STELLA PERMANA SARI",
+    "0071771202": "ANGGI MARITO TINAMBUNAN",
+    "0084104945": "ASSYIFA RACHELSA PUTRI",
+    "0084598957": "ATHA MUNGGARANI SAEFFI",
+    "0087550349": "CHIKA WIDIYA PRATIWI",
+    "0082878220": "FATHIYAH ZAHRA",
+    "0073105979": "FIRSTY ADELIA",
+    "0084727521": "HAPITA HAERANI",
+    "0083688687": "ILONA RABIHA MARYAM",
+    "0084765887": "JASTINE HALIM",
+    "0073161532": "KARINA ANINDYA MULYA",
+    "0089722804": "KEISYA MAULIDA KAMILAH",
+    "0078155400": "KHAYLA AULYA BALQIS",
+    "0084883606": "MICHELL SYAIDAH",
+    "0078639553": "MUHAMAD NAUFAL FADLURRAHMAN",
+    "0081039577": "MUHAMMAD BAGUS ROFELY",
+    "0074539571": "MUHAMMAD IRZA SIDKI",
+    "0081645824": "MUHAMMAD RAFFI PRATAMA",
+    "0075643219": "NOVALIA IMTIYAAZ",
+    "0084383273": "RAIHAN PUTRA SYAHRIAL",
+    "0085515586": "RAISYA ALIKA CAHYADI",
+    "0073165132": "RAMZA AKBAR PAMUDJI",
+    "0075648739": "RASYA FIRMANSYAH",
+    "0073754308": "REGITA DWI ZAHRANI",
+    "0081834272": "REIFAN IKHSANNUL ASFA",
+    "0074507542": "REIHAN SAHERTIAN",
+    "0073617901": "REYZTA IZMADHANI",
+    "0088788521": "SHAFIRA AMBARWATI MAHARANI",
+    "0077174585": "SHANDRA FLORYAWAN",
+    "0081796247": "SHERLY PUTRI DAMAYANHTI",
+    "0082479433": "SINDY ARVINNASARI",
+    "0087219704": "SITI FATIMAH AZ ZAHRA",
+    "0081477334": "SYAHRUN FAUZI",
+    "0086125227": "SYIFA FITRIYA RAMADANI",
+    "0074167069": "TALITA VANIA DWI WIDYAWATI",
+    "0081004607": "YUNISA",
+    "0073025801": "ZULFA SALSABILA RAMADHANI"
+  };
+
+  function cekKelulusan() {
+    const nimInput = document.getElementById('nim').value.trim();
+    if (nimInput === '') {
+      alert('Silakan masukkan NIM Anda.');
+      return;
+    }
+
+    const namaSiswa = dataSiswa[nimInput];
+    if (!namaSiswa) {
+      alert('NIM tidak ditemukan. Pastikan Anda memasukkan NIM dengan benar.');
+      return;
+    }
+
+    document.getElementById('nama').textContent = namaSiswa;
+    document.getElementById('displayNIM').textContent = nimInput;
+    document.getElementById('status').textContent = 'Lulus';
+    document.getElementById('tahun').textContent = '2025';
+
+    document.getElementById('certificate').style.display = 'block';
+  }
+</script>
+</body>
+</html>
